@@ -1,0 +1,100 @@
+{
+  "entityId": "ppZ0LTb",
+  "entityType": "configuration/entityTypes/Dealer",
+  "label": "Crescent Automotive",
+  "hasMoreChildren": false,
+  "children": [
+    {
+      "entityId": "ppZ0Pjr",
+      "entityType": "configuration/entityTypes/Dealer",
+      "label": "Keystone Tire & Fleet",
+      "hasMoreChildren": false,
+      "connectionId": "2SoDSSt"
+    },
+    {
+      "entityId": "ppZ0U07",
+      "entityType": "configuration/entityTypes/Dealer",
+      "label": "Lakeside Auto Care",
+      "hasMoreChildren": false,
+      "connectionId": "1QGteeN"
+    },
+    {
+      "entityId": "ppZ31hf",
+      "entityType": "configuration/entityTypes/Dealer",
+      "label": "Red River Tire Pros",
+      "hasMoreChildren": false,
+      "connectionId": "1QGtiud"
+    },
+    {
+      "entityId": "ppZ0cWd",
+      "entityType": "configuration/entityTypes/Dealer",
+      "label": "Oak Valley Commercial Tire",
+      "hasMoreChildren": false,
+      "selected": true,
+      "connectionId": "1QGtnAt"
+    },
+    {
+      "entityId": "ppZ0gmt",
+      "entityType": "configuration/entityTypes/Dealer",
+      "label": "Iron Horse Mobility Center",
+      "hasMoreChildren": false,
+      "connectionId": "1QGtrR9"
+    },
+    {
+      "entityId": "ppZ0l39",
+      "entityType": "configuration/entityTypes/Dealer",
+      "label": "Parkway Tire & Auto",
+      "hasMoreChildren": false,
+      "connectionId": "1QGtvhP"
+    },
+    {
+      "entityId": "ppZ0pJP",
+      "entityType": "configuration/entityTypes/Dealer",
+      "label": "Crossroads Tire Center",
+      "hasMoreChildren": false,
+      "connectionId": "1QGtzxf"
+    },
+    {
+      "entityId": "ppZ35xv",
+      "entityType": "configuration/entityTypes/Dealer",
+      "label": "Northstar Auto & Tire",
+      "hasMoreChildren": false,
+      "connectionId": "1QGu4Dv"
+    },
+    {
+      "entityId": "ppZ0xpv",
+      "entityType": "configuration/entityTypes/Dealer",
+      "label": "Southpoint Tire Service",
+      "hasMoreChildren": false,
+      "connectionId": "1QGu8UB"
+    },
+    {
+      "entityId": "ppZ126B",
+      "entityType": "configuration/entityTypes/Dealer",
+      "label": "Westgate Automotive",
+      "hasMoreChildren": false,
+      "connectionId": "1QGuCkR"
+    },
+    {
+      "entityId": "ppZ1mz1",
+      "entityType": "configuration/entityTypes/Dealer",
+      "label": "Rocky Mountain Tire & Fleet",
+      "hasMoreChildren": false,
+      "connectionId": "1QGuH0h"
+    },
+    {
+      "entityId": "ppZ1rFH",
+      "entityType": "configuration/entityTypes/Dealer",
+      "label": "Magnolia Auto Care",
+      "hasMoreChildren": false,
+      "connectionId": "1QGuLGx"
+    },
+    {
+      "entityId": "ppZ3Ikh",
+      "entityType": "configuration/entityTypes/Dealer",
+      "label": "Sunbelt Tire Pros",
+      "hasMoreChildren": false,
+      "connectionId": "1QGuPXD"
+    }
+  ]
+}

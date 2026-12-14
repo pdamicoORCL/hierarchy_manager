@@ -1,0 +1,9 @@
+parent_id,child_id,parent_code,parent_name,child_code,child_name
+,100,,,CORP,Example Company
+100,200,CORP,Example Company,NE,Northeast
+100,300,CORP,Example Company,W,West
+200,210,NE,Northeast,NENG,New England
+210,211,NENG,New England,BOS,Boston
+211,212,BOS,Boston,TEAM-A,Boston Service Team A
+300,310,W,West,PAC,Pacific
+310,311,PAC,Pacific,SEA,Seattle

@@ -1,0 +1,37 @@
+parent_id,child_id,parent_code,parent_name,child_code,child_name
+,RT-MKT-NE,,,NE,Northeast Market
+RT-MKT-NE,RT-REG-NENG,NE,Northeast Market,NENG,New England Region
+RT-REG-NENG,RT-BR-BOS-001,NENG,New England Region,BOS-001,Boston Branch
+RT-REG-NENG,RT-BR-WOR-001,NENG,New England Region,WOR-001,Worcester Branch
+RT-REG-NENG,RT-BR-HFD-001,NENG,New England Region,HFD-001,Hartford Branch
+RT-MKT-NE,RT-REG-MATL,NE,Northeast Market,MATL,Mid-Atlantic Region
+RT-REG-MATL,RT-BR-NYC-001,MATL,Mid-Atlantic Region,NYC-001,New York Branch
+RT-REG-MATL,RT-BR-PHL-001,MATL,Mid-Atlantic Region,PHL-001,Philadelphia Branch
+RT-REG-MATL,RT-BR-BAL-001,MATL,Mid-Atlantic Region,BAL-001,Baltimore Branch
+,RT-MKT-SE,,,SE,Southeast Market
+RT-MKT-SE,RT-REG-CAGA,SE,Southeast Market,CAGA,Carolinas and Georgia Region
+RT-REG-CAGA,RT-BR-CLT-001,CAGA,Carolinas and Georgia Region,CLT-001,Charlotte Branch
+RT-REG-CAGA,RT-BR-RDU-001,CAGA,Carolinas and Georgia Region,RDU-001,Raleigh Branch
+RT-REG-CAGA,RT-BR-ATL-001,CAGA,Carolinas and Georgia Region,ATL-001,Atlanta Branch
+RT-MKT-SE,RT-REG-FL,SE,Southeast Market,FL,Florida Region
+RT-REG-FL,RT-BR-JAX-001,FL,Florida Region,JAX-001,Jacksonville Branch
+RT-REG-FL,RT-BR-ORL-001,FL,Florida Region,ORL-001,Orlando Branch
+RT-REG-FL,RT-BR-TPA-001,FL,Florida Region,TPA-001,Tampa Branch
+,RT-MKT-CEN,,,CEN,Central Market
+RT-MKT-CEN,RT-REG-GL,CEN,Central Market,GL,Great Lakes Region
+RT-REG-GL,RT-BR-CHI-001,GL,Great Lakes Region,CHI-001,Chicago Branch
+RT-REG-GL,RT-BR-DET-001,GL,Great Lakes Region,DET-001,Detroit Branch
+RT-REG-GL,RT-BR-CLE-001,GL,Great Lakes Region,CLE-001,Cleveland Branch
+RT-MKT-CEN,RT-REG-SC,CEN,Central Market,SC,South Central Region
+RT-REG-SC,RT-BR-DFW-001,SC,South Central Region,DFW-001,Dallas-Fort Worth Branch
+RT-REG-SC,RT-BR-HOU-001,SC,South Central Region,HOU-001,Houston Branch
+RT-REG-SC,RT-BR-MEM-001,SC,South Central Region,MEM-001,Memphis Branch
+,RT-MKT-W,,,W,West Market
+RT-MKT-W,RT-REG-MTN,W,West Market,MTN,Mountain Region
+RT-REG-MTN,RT-BR-DEN-001,MTN,Mountain Region,DEN-001,Denver Branch
+RT-REG-MTN,RT-BR-PHX-001,MTN,Mountain Region,PHX-001,Phoenix Branch
+RT-REG-MTN,RT-BR-SLC-001,MTN,Mountain Region,SLC-001,Salt Lake City Branch
+RT-MKT-W,RT-REG-PAC,W,West Market,PAC,Pacific Region
+RT-REG-PAC,RT-BR-SEA-001,PAC,Pacific Region,SEA-001,Seattle Branch
+RT-REG-PAC,RT-BR-PDX-001,PAC,Pacific Region,PDX-001,Portland Branch
+RT-REG-PAC,RT-BR-LAX-001,PAC,Pacific Region,LAX-001,Los Angeles Branch

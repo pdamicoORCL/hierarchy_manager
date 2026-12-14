@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="csrf-token" content="{{ session.csrf }}">
+  <title>Hierarchy Studio · Parent-child data</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css', v='4') }}">
+  <script src="{{ url_for('static', filename='app.js', v='4') }}" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Hierarchy Studio home"><span class="brand-icon">h</span><span>Hierarchy<br><b>Studio</b></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <div class="workspace"><span class="workspace-icon">PC</span><span>Hierarchy workspace<small>Parent-child data</small></span></div>
+    <nav aria-label="Main navigation"><button class="nav-item active" id="nav-tree"><span>◈</span> Parent-child hierarchy</button><button class="nav-item" id="nav-history"><span>◷</span> Change history</button></nav>
+    <div class="sidebar-bottom"><div class="mode"><span class="dot"></span> Application database</div><p>One parent · Multiple levels</p><div class="user-avatar">{{ user[:1]|upper }}</div><span class="username">{{ user }}</span>{% if auth %}<form action="/logout" method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="logout">Sign out</button></form>{% endif %}</div>
+  </aside>
+  <main>
+    <header><div class="breadcrumb">Workspace <span>/</span> Hierarchy</div><span class="environment">PARENT-CHILD MANAGEMENT</span></header>
+    <section class="heading"><div><div class="eyebrow">HIERARCHY MANAGEMENT</div><h1>Parent-child hierarchy</h1><p>Connect by ID. Manage codes and names at every level.</p></div><div class="actions"><button id="new-btn" disabled>＋ New hierarchy</button><button id="import-btn" disabled>↑ Import file</button><button id="export-btn" disabled>↓ Export</button><button class="primary" id="add-btn" disabled>＋ Add node</button></div></section>
+    <section class="stats" aria-label="Hierarchy totals"><article><span class="stat-icon market">◈</span><div><span>Nodes</span><strong id="total-count">—</strong></div><small>Unique IDs</small></article><article><span class="stat-icon region">▦</span><div><span>Connections</span><strong id="connection-count">—</strong></div><small>Parent-child links</small></article><article><span class="stat-icon branch">⌂</span><div><span>Root nodes</span><strong id="root-count">—</strong></div><small>Without a parent</small></article></section>
+    <div class="notice"><span>ⓘ</span><p>Changes stay in your draft until you select <b>Save changes</b>. IDs define nodes; codes and names are editable.</p><span id="revision">Revision —</span></div>
+    <div class="editor-layout" id="editor-layout">
+      <section class="tree-panel panel">
+        <div class="panel-title"><div><h2>Hierarchy explorer</h2><p>Select a node to view or edit its details</p></div><div class="tree-controls"><button id="expand-btn" title="Expand all">Expand all</button><button id="collapse-btn" title="Collapse all">Collapse</button></div></div>
+        <div class="search-wrap"><span>⌕</span><input id="search" type="search" aria-label="Search hierarchy" placeholder="Search by name, code, or ID…"><kbd>/</kbd></div>
+        <div class="sort-controls"><label for="sort-field">Sort by</label><select id="sort-field"><option value="code">Code</option><option value="name">Name</option><option value="id">ID</option></select><select id="sort-direction" aria-label="Sort direction"><option value="asc">Ascending</option><option value="desc">Descending</option></select></div>
+        <div class="tree-legend"><span><i class="market"></i> Root</span><span><i class="region"></i> Parent</span><span><i class="branch"></i> Leaf</span><span class="drag-hint">Drag a node onto its new parent</span></div>
+        <div id="root-drop" class="root-drop">Drop a node here to move it to the root level</div>
+        <div id="tree" role="group" aria-label="Parent-child hierarchy"></div><div class="tree-footer"><span id="node-count">Loading hierarchy…</span><span id="level-count">— levels</span></div>
+      </section>
+      <aside class="detail-panel panel" id="details" aria-label="Node details"></aside>
+    </div>
+    <section class="panel history-panel" id="history-panel" hidden><div class="panel-title"><div><h2>Change history</h2><p>Last 100 saved revisions · times shown in your timezone</p></div><button id="back-btn">Back to hierarchy</button></div><div id="history-list"></div></section>
+    <section class="draft-bar"><div><span id="draft-dot" class="dot"></span><b id="draft-status">Loading hierarchy…</b><small id="draft-summary">Connecting to the database</small></div><div class="actions"><button id="discard-btn" disabled>Discard draft</button><button class="primary" id="save-btn" disabled>Save changes</button></div></section>
+    <footer>Hierarchy Studio <span>Parent-child data · Reltio integration planned</span></footer>
+  </main>
+  <dialog id="new-hierarchy-dialog"><form id="new-hierarchy-form"><div class="dialog-head"><div><div class="eyebrow">BUILD FROM SCRATCH</div><h2>New hierarchy</h2></div><button type="button" class="close-dialog" aria-label="Close">×</button></div><label>Starting point<select id="new-hierarchy-mode" name="mode"><option value="root">Start with a root node</option><option value="empty">Start empty</option></select></label><div id="new-root-fields"><label>Root ID<input name="id" required maxlength="200" placeholder="e.g. ROOT"></label><label>Root code<input name="code" maxlength="200" placeholder="e.g. RT"></label><label>Root name<input name="name" required maxlength="200" placeholder="e.g. Rentokil Terminix"></label></div><p class="import-help">Create a fresh draft, then add nodes and children. Saving replaces the hierarchy in this workspace. Export the current hierarchy first if you want to keep a separate copy.</p><p class="import-help">Your saved data stays unchanged until you select Save changes. Discard draft returns to your last save.</p><div class="dialog-actions"><button type="button" class="close-dialog">Cancel</button><button type="submit" class="primary" id="create-hierarchy-btn">Create draft</button></div></form></dialog>
+  <dialog id="node-dialog"><form id="node-form"><div class="dialog-head"><div><div class="eyebrow">EXTEND YOUR HIERARCHY</div><h2>Add a node</h2></div><button type="button" class="close-dialog" aria-label="Close">×</button></div><label>Unique ID<input name="id" required maxlength="200" placeholder="e.g. 1001"></label><label>Code<input name="code" maxlength="200" placeholder="e.g. BOS"></label><label>Name<input name="name" required maxlength="200" placeholder="e.g. Boston Branch"></label><label>Parent<select name="parent_id" id="new-parent"></select></label><p class="detail-note">Select No parent to add a root. IDs are treated as text, preserving leading zeros.</p><div class="dialog-actions"><button class="close-dialog" type="button">Cancel</button><button class="primary" type="submit">Add to draft</button></div></form></dialog>
+  <dialog id="import-dialog"><form id="import-form"><div class="dialog-head"><h2>Import parent-child data</h2><button type="button" class="close-dialog" aria-label="Close">×</button></div><p class="import-help">Use the six column headings below. Comma-separated CSV and tab-separated TSV files are supported.</p><div class="csv-fields">parent_id, child_id, parent_code,<br>parent_name, child_code, child_name</div><p><a href="{{ url_for('download_example') }}" download>Download example CSV</a></p><label>CSV or TSV file<input type="file" id="file-input" accept=".csv,.tsv,text/csv,text/tab-separated-values" required></label><label>Import mode<select id="import-mode"><option value="replace">Replace current hierarchy in draft</option><option value="merge">Merge into draft by ID</option></select></label><p class="import-help">Replace loads only the nodes and connections in your file. Merge preserves nodes omitted from the file. Nothing is saved until you select Save changes.</p><div class="dialog-actions"><button class="close-dialog" type="button">Cancel</button><button class="primary" type="submit" id="preview-import-btn">Preview import</button></div></form></dialog>
+  <dialog id="export-dialog"><div class="dialog-head"><h2>Export your hierarchy</h2><button class="close-dialog" aria-label="Close">×</button></div><p>The export includes your current draft.</p><div class="export-options"><button id="download-csv"><b>↓ Parent-child CSV</b><small>The same six headings as your import file</small></button><button id="download-json"><b>↓ JSON backup</b><small>All node fields, including preserved metadata</small></button></div></dialog>
+  <dialog id="confirm-dialog"><div class="dialog-head"><h2 id="confirm-title">Confirm</h2></div><p id="confirm-message"></p><div class="dialog-actions"><button id="confirm-cancel">Cancel</button><button class="primary" id="confirm-ok">Confirm</button></div></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
